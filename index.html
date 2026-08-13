@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VO2 MAX — autorisation TikTok</title>
+<style>
+  body{background:#03080F;color:#EEF4FF;font-family:system-ui,sans-serif;
+    display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px}
+  .boite{max-width:640px;width:100%;text-align:center}
+  h1{font-size:28px;letter-spacing:2px;color:#00C9FF;margin:0 0 8px}
+  p{color:#6BAED6;line-height:1.7}
+  code{display:block;background:#0A1E3D;border:1px solid #12233C;border-radius:10px;
+    padding:16px;margin:18px 0;font-size:14px;word-break:break-all;color:#EEF4FF;
+    user-select:all;cursor:text}
+  .cmd{background:#060D1A;color:#00C9FF;text-align:left}
+  button{background:none;border:1px solid #12233C;color:#6BAED6;padding:8px 16px;
+    border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px}
+  button:hover{border-color:#00C9FF;color:#00C9FF}
+  .err{color:#FF6B6B}
+</style>
+</head>
+<body>
+<div class="boite">
+  <h1>VO2 MAX</h1>
+  <div id="sortie"><p>En attente du retour de TikTok…</p></div>
+</div>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var code = p.get('code'), err = p.get('error'), out = document.getElementById('sortie');
+  if (err) {
+    out.innerHTML = '<p class="err">TikTok a refusé : ' + err + '<br>' +
+      (p.get('error_description') || '') + '</p>';
+    return;
+  }
+  if (!code) {
+    out.innerHTML = '<p>Cette page reçoit le code d\'autorisation de TikTok.<br>' +
+      'Elle ne sert à rien si on y arrive directement.</p>';
+    return;
+  }
+  var cmd = 'python tiktok.py echanger ' + code;
+  out.innerHTML =
+    '<p>Autorisé. Colle cette commande dans ton terminal, dans le dossier JARVIS :</p>' +
+    '<code class="cmd" id="c">' + cmd + '</code>' +
+    '<button onclick="navigator.clipboard.writeText(document.getElementById(\'c\').textContent)">' +
+    'Copier</button>' +
+    '<p style="margin-top:24px;font-size:13px">Ce code expire vite. Si ça échoue, ' +
+    'relance <em>python tiktok.py lien</em> et recommence.</p>';
+})();
+</script>
+</body>
+</html>
